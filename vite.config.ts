@@ -38,17 +38,18 @@ export default defineConfig({
         globIgnores: ['kuromoji/**', 'dict/**'],
         navigateFallback: 'index.html',
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.includes('/kuromoji/'),
-            handler: 'CacheFirst',
-            options: { cacheName: 'kuromoji-runtime', expiration: { maxEntries: 30 } },
-          },
-        ],
+        // No runtimeCaching for kuromoji/: the tokeniser worker keeps those files in its own
+        // Cache Storage ('aozora-tokenizer-v1'), so a SW copy would just double the storage.
       },
     }),
   ],
   worker: { format: 'es' },
+  // Tokeniser worker (src/lib/tokenize.worker.ts) imports these CommonJS kuromoji internals. The
+  // dev dep scanner doesn't follow `new Worker(new URL(...))`, so list them here; otherwise they
+  // are discovered at runtime and the dev server reloads the page during the first import.
+  optimizeDeps: {
+    include: ['@sglkc/kuromoji/src/Tokenizer.js', '@sglkc/kuromoji/src/dict/DynamicDictionaries.js', 'fflate'],
+  },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],

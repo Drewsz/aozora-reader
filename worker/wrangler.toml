@@ -1,0 +1,8 @@
+# Optional fetch proxy for the Aozora reader. See README.md.
+name = "aozora-proxy"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Origin(s) allowed to read responses (comma-separated). Add http://localhost:5173 for local dev.
+ALLOWED_ORIGIN = "https://drewsz.github.io"
