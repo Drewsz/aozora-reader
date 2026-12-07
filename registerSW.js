@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/aozora-reader/sw.js', { scope: '/aozora-reader/' })})}

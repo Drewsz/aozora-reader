@@ -1,0 +1,54 @@
+{
+  "version": "@sglkc/kuromoji@1.1.0 ipadic",
+  "files": [
+    {
+      "name": "base.dat.gz",
+      "size": 3956825
+    },
+    {
+      "name": "cc.dat.gz",
+      "size": 1692067
+    },
+    {
+      "name": "check.dat.gz",
+      "size": 3111633
+    },
+    {
+      "name": "tid.dat.gz",
+      "size": 1605820
+    },
+    {
+      "name": "tid_map.dat.gz",
+      "size": 1485576
+    },
+    {
+      "name": "tid_pos.dat.gz",
+      "size": 5916009
+    },
+    {
+      "name": "unk.dat.gz",
+      "size": 10512
+    },
+    {
+      "name": "unk_char.dat.gz",
+      "size": 306
+    },
+    {
+      "name": "unk_compat.dat.gz",
+      "size": 338
+    },
+    {
+      "name": "unk_invoke.dat.gz",
+      "size": 1140
+    },
+    {
+      "name": "unk_map.dat.gz",
+      "size": 1190
+    },
+    {
+      "name": "unk_pos.dat.gz",
+      "size": 10540
+    }
+  ],
+  "total": 17791956
+}
