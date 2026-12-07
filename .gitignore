@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+public/kuromoji
+public/dict
+.dict-cache
+*.tsbuildinfo
+.DS_Store
+/Development plan*.md

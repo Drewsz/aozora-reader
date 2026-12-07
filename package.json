@@ -1,0 +1,37 @@
+{
+  "name": "aozora-reader",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare-data": "node scripts/copy-kuromoji-dict.mjs && node scripts/build-dict.mjs",
+    "dev": "npm run prepare-data && vite",
+    "build": "npm run prepare-data && tsc -b && vite build",
+    "build:app": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "@sglkc/kuromoji": "^1.1.0",
+    "@tanstack/react-virtual": "^3.14.32",
+    "fflate": "^0.8.4",
+    "idb": "^8.0.4",
+    "kuromoji": "^0.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/kuromoji": "^0.1.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
