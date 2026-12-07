@@ -68,7 +68,7 @@ describe('backup round trip', () => {
     expect(backup.works).toHaveLength(2);
     const a = backup.works.find((w) => w.sourceUrl === A)!;
     expect(Object.keys(a).sort()).toEqual(
-      ['addedAt', 'author', 'corrections', 'openedAt', 'position', 'progress', 'sourceUrl', 'title'].sort(),
+      ['addedAt', 'author', 'corrections', 'openedAt', 'position', 'progress', 'readAt', 'sourceUrl', 'title'].sort(),
     );
     expect(a).toMatchObject({
       title: 'Title 000879/127_15260',
@@ -78,6 +78,8 @@ describe('backup round trip', () => {
       corrections: { '下人|げにん': 'しもびと' },
     });
     const originalAddedAt = a.addedAt;
+    expect(typeof a.readAt).toBe('number');
+    const originalReadAt = a.readAt;
 
     // Simulate a reinstall.
     const text = JSON.stringify(backup);
@@ -95,6 +97,7 @@ describe('backup round trip', () => {
       position: { block: 7, offset: 0.25 },
       progress: 0.72,
       addedAt: originalAddedAt,
+      readAt: originalReadAt,
       blockCount: 10,
     });
     expect(await getCorrections('000879/127_15260')).toEqual({ '下人|げにん': 'しもびと' });

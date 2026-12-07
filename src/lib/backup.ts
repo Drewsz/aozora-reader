@@ -13,6 +13,8 @@ export type BackupWork = {
   addedAt: number;
   /** Not required by readers of the format; restores library order when present. */
   openedAt?: number;
+  /** Last time the reading position moved; restores "Continue reading" when present. */
+  readAt?: number;
   corrections: Record<string, string>;
 };
 
@@ -43,6 +45,7 @@ export async function buildBackup(): Promise<BackupFile> {
       progress: w.progress,
       addedAt: w.addedAt,
       openedAt: w.openedAt,
+      ...(w.readAt !== undefined && { readAt: w.readAt }),
       corrections: await getCorrections(w.id),
     });
   }
@@ -154,6 +157,7 @@ export function parseBackup(text: string): BackupFile {
       progress: typeof w.progress === 'number' && isFinite(w.progress) ? Math.min(1, Math.max(0, w.progress)) : 0,
       addedAt: typeof w.addedAt === 'number' ? w.addedAt : Date.now(),
       openedAt: typeof w.openedAt === 'number' ? w.openedAt : undefined,
+      readAt: typeof w.readAt === 'number' ? w.readAt : undefined,
       corrections,
     });
   }
@@ -189,6 +193,7 @@ async function restoreState(id: string, w: BackupWork) {
       progress: w.progress,
       addedAt: w.addedAt,
       openedAt: w.openedAt ?? w.addedAt,
+      readAt: w.readAt,
     });
   }
   await tx.done;

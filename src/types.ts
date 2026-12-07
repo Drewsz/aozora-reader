@@ -9,6 +9,7 @@ export type Work = {
   translator?: string;
   addedAt: number;
   openedAt: number; // last opened (ms); library is sorted by this, desc
+  readAt?: number; // last time the reading position moved (ms); drives "Continue reading"
   charCount: number; // characters of body text
   blockCount: number;
   biblio: string; // plain text of the bibliographic block (newline separated lines)

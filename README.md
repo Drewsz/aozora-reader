@@ -31,11 +31,12 @@ npm install
 npm run dev      # copies kuromoji dict + builds JMdict data into public/, then starts Vite
 npm test         # vitest
 npm run build    # production build into dist/
+npm run deploy   # test, build, and publish dist/ to the gh-pages branch (live in ~1 min)
 ```
 
 `npm run prepare-data` downloads the pinned [jmdict-simplified](https://github.com/scriptin/jmdict-simplified) release into `.dict-cache/` and writes compact, gzipped dictionary chunks to `public/dict/`. Both folders are gitignored.
 
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+Deploys are local: `npm run deploy` force-pushes the built site as a single commit to the `gh-pages` branch, which GitHub Pages serves directly. There's no CI workflow, and pushing to `main` doesn't deploy.
 
 | Path | What |
 | --- | --- |

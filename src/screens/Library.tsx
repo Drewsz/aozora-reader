@@ -5,6 +5,7 @@ import { deleteWork, listWorks } from '../lib/storage';
 import { hrefFor, navigate } from '../lib/router';
 import AppHeader, { IconButton } from '../components/AppHeader';
 import ConfirmDialog from '../components/ConfirmDialog';
+import ContinueReading, { pickContinueWork } from '../components/ContinueReading';
 import DataDownloadCard from '../components/DataDownloadCard';
 import { errorMessage, formatChars, formatPercent } from '../components/format';
 import { IconGear, IconMore, IconPlus, IconTrash } from '../components/Icons';
@@ -72,6 +73,8 @@ export default function Library() {
       (job.state === 'done' && job.kind === 'all') ||
       (info.loaded && !isDataReady(info)));
 
+  const continueWork = works ? pickContinueWork(works) : undefined;
+
   const dismissCard = () => {
     markFirstRunDone();
     setCardDismissed(true);
@@ -115,6 +118,7 @@ export default function Library() {
       <main className="screen__body" onClick={() => openId && setOpenId(null)}>
         {ready && (
           <>
+            {continueWork && <ContinueReading work={continueWork} />}
             {showCard && <DataDownloadCard onDismiss={dismissCard} />}
             {loadError && (
               <p className="notice notice--error" role="alert">
@@ -122,18 +126,21 @@ export default function Library() {
               </p>
             )}
             {works && works.length > 0 ? (
-              <ul className="work-list" aria-label="Saved works">
-                {works.map((w) => (
-                  <WorkRow
-                    key={w.id}
-                    work={w}
-                    open={openId === w.id}
-                    anyOpen={openId !== null}
-                    onOpenChange={(o) => setOpenId(o ? w.id : null)}
-                    onDelete={() => setConfirm(w)}
-                  />
-                ))}
-              </ul>
+              <>
+                {continueWork && <h2 className="group__title library__label">Library</h2>}
+                <ul className="work-list" aria-label="Saved works">
+                  {works.map((w) => (
+                    <WorkRow
+                      key={w.id}
+                      work={w}
+                      open={openId === w.id}
+                      anyOpen={openId !== null}
+                      onOpenChange={(o) => setOpenId(o ? w.id : null)}
+                      onDelete={() => setConfirm(w)}
+                    />
+                  ))}
+                </ul>
+              </>
             ) : (
               <EmptyState />
             )}

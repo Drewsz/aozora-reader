@@ -44,6 +44,13 @@ export async function getBlocks(workId: string): Promise<Block[]> {
   return db.getAll('blocks', range);
 }
 
+/** Blocks [from, from + count) of a work, ordered by index (cheap: no full-work load). */
+export async function getBlockRange(workId: string, from: number, count: number): Promise<Block[]> {
+  const db = await libraryDb();
+  const range = IDBKeyRange.bound([workId, from], [workId, from + count - 1]);
+  return db.getAll('blocks', range);
+}
+
 /** Save (or replace) a work and all its blocks in one transaction. */
 export async function saveWork(work: Work, blocks: Block[]): Promise<void> {
   const db = await libraryDb();
@@ -73,7 +80,7 @@ export async function updatePosition(
   const db = await libraryDb();
   const tx = db.transaction('works', 'readwrite');
   const w = await tx.store.get(id);
-  if (w) await tx.store.put({ ...w, position, progress });
+  if (w) await tx.store.put({ ...w, position, progress, readAt: Date.now() });
   await tx.done;
 }
 

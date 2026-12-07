@@ -1440,3 +1440,100 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Continue reading ---------- */
+
+.continue {
+  margin: 4px 0 22px;
+}
+
+.continue-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  padding: 16px 16px 14px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s;
+}
+
+.continue-card:active {
+  background: var(--surface-press);
+}
+
+/* The whole card is a link: keep the global a:hover underline off its text. */
+.continue-card:hover,
+.continue-card:hover * {
+  text-decoration: none;
+}
+
+.continue-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.continue-card__title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mincho);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continue-card__pct {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.continue-card__meta {
+  display: flex;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.continue-card__snippet {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-soft);
+  font-family: var(--font-mincho);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  min-height: calc(1.75em * 2);
+}
+
+.continue-card__snippet--loading {
+  border-left-color: var(--fill);
+}
+
+.continue-card__bar {
+  margin-top: 14px;
+}
+
+.continue-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.library__label {
+  margin-top: 0;
+}
