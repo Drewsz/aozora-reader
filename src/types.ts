@@ -43,12 +43,15 @@ export type Token = {
   pos?: string; // kuromoji "pos,pos_detail_1", e.g. "名詞,一般", "助詞,格助詞", "記号,句点"
   ruby?: [string, string][]; // [text run, reading or ""] pairs; concatenated runs === s
   fromSource?: boolean; // reading came from the Aozora file's <ruby>
+  note?: string; // gaiji / editorial description (e.g. "「てへん＋丑」、第4水準2-12-93"); such tokens are not dictionary-looked-up
 };
 
 /** Parser output (before tokenising). */
 export type Segment = {
   text: string;
   ruby?: string; // reading supplied by the source file (<rt>), for exactly `text`
+  /** Gaiji / editorial note. A segment with a note becomes exactly one Token (never split, never tokenised). */
+  note?: string;
 };
 
 export type ParsedBlock = {

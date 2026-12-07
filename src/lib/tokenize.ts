@@ -11,6 +11,11 @@ export async function tokenizerCached(): Promise<boolean> {
   throw new Error('not implemented');
 }
 
+/** Total download size in bytes of the tokeniser dictionary files. */
+export async function tokenizerDownloadSize(): Promise<number> {
+  throw new Error('not implemented');
+}
+
 export async function removeTokenizerCache(): Promise<void> {
   throw new Error('not implemented');
 }
